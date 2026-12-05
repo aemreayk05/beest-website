@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { getPostBySlug, getPosts } from '@/sanity/lib/queries';
+import { SITE_URL } from '@/lib/siteUrl';
 import PortableTextRenderer from '@/components/blog/PortableTextRenderer';
 import RelatedPosts from '@/components/blog/RelatedPosts';
 import BlogCTA from '@/components/blog/BlogCTA';
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const post = await getPostBySlug(params.slug);
   if (!post) return {};
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beeststudio.com';
+  const siteUrl = SITE_URL;
   const canonicalUrl = post.canonicalUrl || `${siteUrl}/blog/${post.slug.current}`;
   const title = post.seoTitle || post.title;
   const description = post.seoDescription || post.excerpt;
@@ -55,7 +56,7 @@ export default async function BlogDetailPage({ params }: { params: { slug: strin
 
   if (!post) notFound();
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://beeststudio.com';
+  const siteUrl = SITE_URL;
   const canonicalUrl = post.canonicalUrl || `${siteUrl}/blog/${post.slug.current}`;
   const formattedDate = new Date(post.publishedAt).toLocaleDateString('tr-TR', {
     day: 'numeric', month: 'long', year: 'numeric',

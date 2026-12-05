@@ -1,8 +1,7 @@
 import { MetadataRoute } from 'next';
 import { client } from '@/sanity/lib/client';
 import { isComingSoon } from '@/lib/comingSoon';
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://beeststudio.com';
+import { SITE_URL } from '@/lib/siteUrl';
 
 async function getBlogSlugs() {
   return client.fetch<{ slug: string; publishedAt: string; updatedAt?: string }[]>(

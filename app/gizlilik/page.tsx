@@ -27,7 +27,7 @@ export default function GizlilikPage() {
                         <p>
                             Bu politika, Beest Studio (&quot;biz&quot;) tarafından işletilen{' '}
                             <Link href="/" className="text-neon-purple hover:underline">
-                                beeststudio.com
+                                beestyazilim.com
                             </Link>{' '}
                             web sitesi ve iletişim kanalları için geçerlidir. Sorularınız için:{' '}
                             <a href="mailto:hello@beeststudio.com" className="text-neon-purple hover:underline">

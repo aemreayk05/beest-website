@@ -8,8 +8,9 @@ import MobileNavbar from "@/components/layout/MobileNavbar";
 import DesktopBlogButton from "@/components/layout/DesktopBlogButton";
 import LaunchCampaignRoot from "@/components/marketing/LaunchCampaignRoot";
 import { isComingSoon } from "@/lib/comingSoon";
+import { SITE_URL } from "@/lib/siteUrl";
 const siteMetadata: Metadata = {
-  metadataBase: new URL('https://beeststudio.com'),
+  metadataBase: new URL(SITE_URL),
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -33,7 +34,7 @@ const siteMetadata: Metadata = {
     title: "Beest Studio — Premium Dijital Deneyimler",
     description:
       "Strateji, marka, web tasarımı ve dijital geliştirme alanlarında üst düzey deneyimler.",
-    url: 'https://beeststudio.com',
+    url: SITE_URL,
     siteName: 'Beest Studio',
     locale: 'tr_TR',
     type: "website",
@@ -58,7 +59,7 @@ const comingSoonMetadata: Metadata = {
   openGraph: {
     title: comingSoonTitle,
     description: comingSoonDescription,
-    url: 'https://beeststudio.com',
+    url: SITE_URL,
     siteName: 'Beest Yazılım Teknolojileri',
     locale: 'tr_TR',
     type: "website",
@@ -76,8 +77,8 @@ const structuredData = {
   "@context": "https://schema.org",
   "@type": "Agency",
   "name": "Beest Studio",
-  "url": "https://beeststudio.com",
-  "logo": "https://beeststudio.com/favicon.ico",
+  "url": SITE_URL,
+  "logo": `${SITE_URL}/favicon.ico`,
   "description": "Strateji, marka, web tasarımı ve geliştirme alanlarında üst düzey dijital deneyimler.",
   "address": {
     "@type": "PostalAddress",

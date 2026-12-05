@@ -13,6 +13,17 @@ const nextConfig = {
         );
         return config;
     },
+    // Eski alan adı (beeststudio.com) kalıcı olarak yeni adrese yönlenir; yol ve sorgu korunur.
+    async redirects() {
+        return [
+            {
+                source: '/:path*',
+                has: [{ type: 'host', value: '(www\\.)?beeststudio\\.com' }],
+                destination: 'https://www.beestyazilim.com/:path*',
+                permanent: true,
+            },
+        ];
+    },
     images: {
         remotePatterns: [
             {
